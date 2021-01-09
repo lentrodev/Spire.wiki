@@ -1,4 +1,3 @@
-## Overview 
 **Spire** is a complex solution for building Telegram Bots in C#. 
 
 General framework features are:
