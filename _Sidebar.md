@@ -1,6 +1,6 @@
 # [Home](https://github.com/avalanche759/Spire/wiki)
 ## Core
-- [Basics](https://github.com/avalanche759/Spire/wiki/Basics)
+- [Getting started](https://github.com/avalanche759/Spire/wiki/Getting-started)
 - [Handling updates](https://github.com/avalanche759/Spire/wiki/Handling-updates)
 ### Commands
 - [Creating your first command](https://github.com/avalanche759/Spire/wiki/Creating-your-first-command)
