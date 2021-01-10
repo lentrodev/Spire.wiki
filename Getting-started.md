@@ -177,8 +177,18 @@ After all steps, specified below, our project will be like this:
 
 **Program.cs**:
 
-```
+```csharp
 
+using Autofac;
+using Spire;
+using Spire.Core.Abstractions;
+using Spire.Core.Abstractions.Builders;
+using Spire.Core.Builders;
+using Spire.Hosting;
+using Spire.Hosting.Console;
+using Telegram.Bot;
+using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums; 
 using ExampleBot.Services; //TextMatcherService and ITextMatcherService definitions.
 
 namespace ExampleBot
@@ -187,25 +197,95 @@ namespace ExampleBot
     {
         static void Main(string[] args)
         {
-            
+            ConsoleBotHost consoleBotHost = ConsoleBotHost
+                .CreateDefault(args)
+                .WithBot(BuildExampleBot);
         }
 
-        static IBot BuildExampleBot(ConsoleBotConfgurationOptions consoleBotConfgurationOptions)
+        static IBot BuildExampleBot(BotConfigurationOptions consoleBotConfigurationOptions)
         {
-            
-            
-            
-            IContainer container = containerBuilder.Build(); //Building previously configured ContainerBuilder.
+            ContainerBuilder containerBuilder = new ContainerBuilder();
+
+            containerBuilder.RegisterType<TextMatcherService>().As<ITextMatcherService>();
+
+            IContainer container = containerBuilder.Build();
 
             ITelegramBotClient telegramBotClient = new TelegramBotClient(consoleBotConfigurationOptions.ApiToken);
             
             IBotBuilder botBuilder = new BotBuilder(consoleBotConfigurationOptions.Name, telegramBotClient, container);
-            
-            
+
+            botBuilder.WithPositionedUpdateEntityProcessorBuilder<Message>(
+                DefaultProcessorId,
+                UpdateType.Message,
+                messageEntityProcessorBuilder => messageEntityProcessorBuilder
+                    .WithUpdateEntityHandlersFromType(typeof(CheckMessageTextForHelloHandlerSource)));
+
+            return botBuilder.Build();
         }
     }
 }
 
 ```
+
+**Services/ITextMatcherService.cs**:
+
+```csharp
+
+using System.Threading.Tasks;
+
+namespace ExampleBot.Services
+{
+    
+    public interface ITextMatcherService
+    {
+        Task<bool> CheckThatMessageTextMatchSomeCriteria(string messageText);
+    }
+
+}
+
+```
+
+**Services/TextMatcherService.cs**:
+
+```csharp
+
+using System.Threading.Tasks;
+
+namespace ExampleBot.Services
+{
+    public class TextMatcherService : ITextMatcherService
+    {
+        private const string RequiredTextInMessage = "hello";
+
+        public async Task<bool> CheckThatMessageTextMatchSomeCriteria(string messageText)
+        {
+             return messageText.Contains(RequiredTextInMessage);
+        }
+    }
+}
+
+```
+
+```csharp
+
+namespace ExampleBot
+{
+
+public class CheckMessageTextForHelloHandlerSource
+{
+
+    [MessageEntityHandlerAttribute(position: 1)]
+    public Task<bool> CheckMessageTextForHelloHandler(IHandlerContext<Message> messageHandlerContext, ITextMatcherService textMatcherService)
+    {
+        string text = messageHandlerContext.Entity.Text;
+     
+        return textMatcherService.CheckThatMessageTextMatchSomeCriteria(text);
+    }
+
+}
+
+}
+
+````
 
 
