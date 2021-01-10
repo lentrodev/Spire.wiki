@@ -89,7 +89,7 @@ public async Task<bool> CheckMessageTextForHelloHandler(IHandlerContext<Message>
 And, how our sessions works under the hood?
 
 Default implementation of `ISession<TEntity>` implies using [System.Threading.Channels](https://www.nuget.org/packages/System.Threading.Channels) package, which implies Producer-Consumer pattern using.
-Basically, when `RequestEntityAsync` was called, session's flag (`IsUpdateEntityRequested`), which indicates, should incoming `TEntity` object be routed to our session, and then to our handler or command where `RequestEntityAsync` was called, will be set to `true`, and when our session handler (which we set by calling `WithSessionRequestUpdateEntityHandler(...)` method) will be invoked, it will see, that message for the current user and update type, should be routed into our session. 
+Basically, when `RequestEntityAsync` was called, session's flag (`IsUpdateEntityRequested`), which indicates, should incoming `TEntity` object be routed to our session, and then to our handler or command where `RequestEntityAsync` was called, will be set to `true`, and when our session handler (which we previously added by calling `WithSessionRequestUpdateEntityHandler(...)` method) will be invoked, it will see, that message for the current user and update type, should be routed into our session. 
 
 Routing is performed in that way:
 - `RequestEntityAsync` invokes `Action`, then waits until entity channel will have at least one object.
