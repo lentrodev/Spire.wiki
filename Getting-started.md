@@ -200,6 +200,9 @@ namespace ExampleBot
             ConsoleBotHost consoleBotHost = ConsoleBotHost
                 .CreateDefault(args)
                 .WithBot(BuildExampleBot);
+
+            consoleBotHost.Run(); //Runs bot in LongPolling mode.
+            while(true) { }
         }
 
         static IBot BuildExampleBot(BotConfigurationOptions consoleBotConfigurationOptions)
