@@ -10,7 +10,7 @@
 ### Sessions
 - [Waiting for user interaction](https://github.com/avalanche759/Spire/wiki/Waiting-for-user-interaction)
 - [Creating filling forms without using state-machines](https://github.com/avalanche759/Spire/wiki/Creating-filling-forms-without-using-state-machines)
-- [Key-value session storage](https://github.com/avalanche759/Spire/wiki/Key-value-session-storage).
+- [Key-value session storage](https://github.com/avalanche759/Spire/wiki/Key-value-session-storage)
 ## Hosting
 ### Console
 - [Configuring bot with console hosting](https://github.com/avalanche759/Spire/wiki/Configuring-bot-with-console-hosting)
