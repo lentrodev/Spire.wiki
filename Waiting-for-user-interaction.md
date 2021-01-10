@@ -95,3 +95,5 @@ Routing is performed in that way:
 - `RequestEntityAsync` invokes `Action`, then waits until entity channel will have at least one object.
 - When entity was successfully wrote to the channel, waiting will be completed and `Matcher` will be called, to check that entity matches all requirements.
 - If check was successfull, returns entity. Otherwise, performs steps described above until `Matcher` result will be `true`, or attempts count would exceed max attempts count.
+
+Sessions using also shown in the example [here](https://github.com/avalanche759/Spire/blob/main/examples/Spire.Examples.Shared/Commands/SimpleCommandsSource.cs).
