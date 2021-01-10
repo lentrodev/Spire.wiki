@@ -266,26 +266,47 @@ namespace ExampleBot.Services
 
 ```
 
+**MessageEntityHandlerAttribute.cs**:
+
 ```csharp
+
+using Spire;
 
 namespace ExampleBot
 {
 
-    public class CheckMessageTextForHelloHandlerSource
+    public class MessageEntityHandlerAttribute : PositionedEntityHandlerAttribute
     {
-
-        [MessageEntityHandlerAttribute(position: 1)]
-        public Task<bool> CheckMessageTextForHelloHandler(IHandlerContext<Message> messageHandlerContext, ITextMatcherService textMatcherService)
+        public MessageEntityHandlerAttribute(int position) : base(position, MessagesEntityProcessorId, UpdateType.Message)
         {
-            string text = messageHandlerContext.Entity.Text;
-     
-            return textMatcherService.CheckThatMessageTextMatchSomeCriteria(text);
-        }
 
+        }
+    }
+
+}
+
+```
+
+
+**CheckMessageTextForHelloHandlerSource.cs**:
+
+```csharp
+
+using System.Threading.Tasks;
+using Spire.Core.Abstractions.Processing.Contexts;
+using Telegram.Bot.Types;
+
+public class CheckMessageTextForHelloHandlerSource
+{
+
+    [MessageEntityHandlerAttribute(position: 1)]
+    public Task<bool> CheckMessageTextForHelloHandler(IHandlerContext<Message> messageHandlerContext, ITextMatcherService textMatcherService)
+    {
+        string text = messageHandlerContext.Entity.Text;
+     
+        return textMatcherService.CheckThatMessageTextMatchSomeCriteria(text);
     }
 
 }
 
 ````
-
-
