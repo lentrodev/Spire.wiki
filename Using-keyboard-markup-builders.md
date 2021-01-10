@@ -36,5 +36,5 @@ InlineKeyboardButton button = InlineKeyboardButton.WithCallbackData("Click Me!!!
 
 So, `InlineKeyboardButton.WithCallbackData(...)` became `rowBuilder.WithCallbackDataButton(...)`. 
 
-All other methods are alsoo implemented in this way. **Method** -> **Method**Button.
+All other methods are also implemented in this way. **Method** -> **Method**Button.
 
