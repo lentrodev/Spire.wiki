@@ -118,7 +118,7 @@ containerBuilder.RegisterType<TextMatcherService>().As<ITextMatcherService>();
 ```
 
 
-## Configuring bot
+### Configuring bot
 
 To configure and build bot instance, you should use `BotBuilder` class:
 
@@ -168,3 +168,44 @@ botBuilder.WithPositionedUpdateEntityProcessorBuilder<Message>(
 `WithUpdateEntityHandlersFromType` will scan type for methods, available for registering in entity processing pipeline.
 
 Also, there is `WithUpdateEntityHandlersFromAssembly` methos, which scans specified assembly for exported types, and calls `WithUpdateEntityHandlersFromType` for each of them.
+
+### Putting everything together
+
+Note, we will use [console hosting framework part](https://github.com/avalanche759/Spire/wiki/Configuring-bot-with-console-hosting) here.
+
+After all steps, specified below, our project will be like this:
+
+**Program.cs**:
+
+```
+
+using ExampleBot.Services; //TextMatcherService and ITextMatcherService definitions.
+
+namespace ExampleBot
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            
+        }
+
+        static IBot BuildExampleBot(ConsoleBotConfgurationOptions consoleBotConfgurationOptions)
+        {
+            
+            
+            
+            IContainer container = containerBuilder.Build(); //Building previously configured ContainerBuilder.
+
+            ITelegramBotClient telegramBotClient = new TelegramBotClient(consoleBotConfigurationOptions.ApiToken);
+            
+            IBotBuilder botBuilder = new BotBuilder(consoleBotConfigurationOptions.Name, telegramBotClient, container);
+            
+            
+        }
+    }
+}
+
+```
+
+
