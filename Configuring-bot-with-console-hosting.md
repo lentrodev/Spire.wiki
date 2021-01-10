@@ -1,0 +1,1 @@
+## Configuring bot with console hosting
