@@ -1,0 +1,1 @@
+More detailed example with using all framework abilities available [here](https://github.com/avalanche759/Spire/tree/main/examples/Spire.Examples.Shared).
