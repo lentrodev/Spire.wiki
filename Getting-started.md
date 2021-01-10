@@ -271,18 +271,18 @@ namespace ExampleBot.Services
 namespace ExampleBot
 {
 
-public class CheckMessageTextForHelloHandlerSource
-{
-
-    [MessageEntityHandlerAttribute(position: 1)]
-    public Task<bool> CheckMessageTextForHelloHandler(IHandlerContext<Message> messageHandlerContext, ITextMatcherService textMatcherService)
+    public class CheckMessageTextForHelloHandlerSource
     {
-        string text = messageHandlerContext.Entity.Text;
-     
-        return textMatcherService.CheckThatMessageTextMatchSomeCriteria(text);
-    }
 
-}
+        [MessageEntityHandlerAttribute(position: 1)]
+        public Task<bool> CheckMessageTextForHelloHandler(IHandlerContext<Message> messageHandlerContext, ITextMatcherService textMatcherService)
+        {
+            string text = messageHandlerContext.Entity.Text;
+     
+            return textMatcherService.CheckThatMessageTextMatchSomeCriteria(text);
+        }
+
+    }
 
 }
 
