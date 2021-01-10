@@ -39,7 +39,7 @@ Then, let's define our first entity handler, which will process [`Message`](http
 
 ```csharp
 
-[MessageEntityHandlerAttribute(position: 1)]
+[MessageEntityHandlerAttribute(position: 1)] //Marks this handler to be invoked first.
 public async bool CheckMessageTextForHelloHandler(IHandlerContext<Message> messageHandlerContext)
 {
     string text = messageHandlerContext.Entity.Text; //Entity - Message object
@@ -107,10 +107,64 @@ public class TextMatcherService : ITextMatcherService
 
 ```
 
-## Full example
+Register service with Autofac's ContainerBuilder:
 
 ```csharp
 
+ContainerBuilder containerBuilder = new ContainerBuilder();
 
+containerBuilder.RegisterType<TextMatcherService>().As<ITextMatcherService>();
 
 ```
+
+
+## Configuring bot
+
+To configure and build bot instance, you should use `BotBuilder` class:
+
+```csharp
+
+string botName = "Spire Example Bot"; //Defining bot name.
+
+ITelegramBotClient telegramBotClient = new TelegramBotClient("Your Bot Api Token here"); //Creating telegram bot client instance.
+
+IContainer container = containerBuilder.Build(); //Building previously configured ContainerBuilder.
+
+IBotBuilder botBuilder = new BotBuilder(botName, telegramBotClient, container);
+
+```
+
+Then, lets assume our `CheckMessageTextForHelloHandler` is container in `CheckMessageTextForHelloHandlerSource` type:
+
+```csharp
+
+public class CheckMessageTextForHelloHandlerSource
+{
+
+    [MessageEntityHandlerAttribute(position: 1)]
+    public Task<bool> CheckMessageTextForHelloHandler(IHandlerContext<Message> messageHandlerContext, ITextMatcherService textMatcherService)
+    {
+        string text = messageHandlerContext.Entity.Text; //Entity - Message object
+     
+        return textMatcherService.CheckThatMessageTextMatchSomeCriteria(text);
+    }
+
+}
+
+```
+
+Then, registration of this handler will be like this:
+
+```csharp
+
+botBuilder.WithPositionedUpdateEntityProcessorBuilder<Message>(
+    MessagesEntityProcessorId,
+    UpdateType.Message,
+    updateEntityProcessorBuilder => updateEntityProcessorBuilder
+        .WithUpdateEntityHandlersFromType(typeof(CheckMessageTextForHelloHandlerSource))
+
+```
+
+`WithUpdateEntityHandlersFromType` will scan type for methods, available for registering in entity processing pipeline.
+
+Also, there is `WithUpdateEntityHandlersFromAssembly` methos, which scans specified assembly for exported types, and calls `WithUpdateEntityHandlersFromType` for each of them.
