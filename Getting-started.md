@@ -8,7 +8,7 @@ Framework processes not a whole [`Update`](https://github.com/TelegramBots/Teleg
 [`IHandlerContext<TEntity>`](https://github.com/avalanche759/Spire/blob/main/src/core/Spire.Core.Abstractions/Processing/Contexts/IHandlerContext.cs), where `TEntity` is [`Message`](https://github.com/TelegramBots/Telegram.Bot/blob/master/src/Telegram.Bot/Types/Message.cs), [`CallbackQuery`](https://github.com/TelegramBots/Telegram.Bot/blob/master/src/Telegram.Bot/Types/CallbackQuery.cs), or any available type, which [`Update`](https://github.com/TelegramBots/Telegram.Bot/blob/master/src/Telegram.Bot/Types/Update.cs) object has, - is the general interface, which holds common information about entity, such as update object, this entity taken from, update sender (`User` who send this entity, could be null, if entity doesn't have `From` field), `Container`, which is Autofac's [`IContainer`](https://github.com/autofac/Autofac/blob/develop/src/Autofac/IContainer.cs) interface, which is using for resolving types and services, if [built-in service injection](#built-in-service-injection) doesn't suit you.
 
 ### Declaring an entity handler
-Entity handler structure should be liek this:
+Entity handler structure should be like this:
 ```csharp
 [YourCustomHandlerAttribute(...)]
 public ReturnType MyCoolEntityHandler(IHandlerContext<TEntity> handlerContext, TService1 requiredService1, TService2 requiredService2)
