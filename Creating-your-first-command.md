@@ -1,6 +1,6 @@
 ## Creating your first command
 
-Creating command is the similar to handler creating process, but with one restriction: command method return type should be `Task` or `ValueTask`.
+Creating commands is the similar to handlers creating process, but but there is one thing: command method return type should be `Task` or `ValueTask`.
 
 Let's define constant string which we will use as an identifier for all command handlers and command processor builder which is related to Message handling:
 
