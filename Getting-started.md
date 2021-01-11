@@ -27,7 +27,7 @@ Handler return value indicates, should be next entity handler be invoked, or not
 
 Here we will use classes, attributes, and extension methods from [here](https://github.com/avalanche759/Spire/tree/main/src/Spire).
 
-Firstly, let's define some constant, which we will use as an identifier for all entity handlers and entity processor builders:
+Firstly, let's define some constant, which we will use as an identifier for entity handlers and entity builder of which is related to Message processing:
 
 ```csharp
 
