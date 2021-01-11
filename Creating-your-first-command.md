@@ -8,7 +8,6 @@ Let's define constant string which we will use as an identifier for all command 
 
 public string const MessagesCommandProcessorId = "Messages";
 
-
 ```
 
 Example of `Ping` command:
