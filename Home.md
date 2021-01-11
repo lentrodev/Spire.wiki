@@ -5,4 +5,4 @@ General framework features are:
 - **Modularity** - Spire is Reflection-based framework, which gives you an ability to split your project for as many projects as you need. Just don't forget to specify required assemblies on the configuration step.
 - **Utilities** - Spire isn't only a bot-builder, it's only the part of it. Framework contains many usefull utilities to simplify bots development.
 
-# If you have any questions, feel free to ask them in the Discussions.
+# If you have any questions, feel free to ask them in [Discussions](https://github.com/avalanche759/Spire/discussions).
