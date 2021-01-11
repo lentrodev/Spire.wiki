@@ -12,7 +12,7 @@ public string const MessagesCommandProcessorId = "Messages";
 
 Example of `Ping` command:
 
-``csharp
+```csharp
 
 [MessageCommandHandler("ping")]
 public async Task Ping(ICommandContext<Message> commandContext)
